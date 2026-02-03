@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony Dashboard - WSS Project Board</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🦞 Tony Dashboard</h1>
+        <p>Western Surgical & Sedation - Project Board</p>
+        <button id="add-task-btn" class="add-btn">+ New Task</button>
+    </header>
+
+    <main class="board">
+        <div class="column" data-status="backlog">
+            <div class="column-header">
+                <h2>📋 Backlog</h2>
+                <span class="task-count">0</span>
+            </div>
+            <div class="task-list" data-status="backlog"></div>
+        </div>
+
+        <div class="column" data-status="in-progress">
+            <div class="column-header">
+                <h2>🔨 In Progress</h2>
+                <span class="task-count">0</span>
+            </div>
+            <div class="task-list" data-status="in-progress"></div>
+        </div>
+
+        <div class="column" data-status="in-review">
+            <div class="column-header">
+                <h2>👀 In Review</h2>
+                <span class="task-count">0</span>
+            </div>
+            <div class="task-list" data-status="in-review"></div>
+        </div>
+
+        <div class="column" data-status="done">
+            <div class="column-header">
+                <h2>✅ Done</h2>
+                <span class="task-count">0</span>
+            </div>
+            <div class="task-list" data-status="done"></div>
+        </div>
+    </main>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">New Task</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label for="task-title">Title</label>
+                    <input type="text" id="task-title" required placeholder="Task title...">
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" rows="3" placeholder="Task description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-due-date">Due Date</label>
+                    <input type="date" id="task-due-date">
+                </div>
+                <div class="form-group">
+                    <label for="task-status">Status</label>
+                    <select id="task-status">
+                        <option value="backlog">Backlog</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="in-review">In Review</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="delete-task-btn" class="delete-btn hidden">Delete</button>
+                    <button type="submit" class="save-btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
